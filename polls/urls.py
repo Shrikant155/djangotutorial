@@ -1,10 +1,13 @@
-from django.urls import path,include
-from . import views
+from django.urls import path, include
 from . import api_views, views
 from rest_framework.routers import DefaultRouter
 
 router = DefaultRouter()
-router.register("questions", api_views.QuestionViewSet, basename="api-question")
+router.register(
+    "questions",
+    api_views.QuestionViewSet,
+    basename="api-question"
+)
 router.register("choices", api_views.ChoiceViewSet, basename="api-choice")
 
 app_name = "polls"
